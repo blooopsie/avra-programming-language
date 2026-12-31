@@ -57,8 +57,24 @@ def match_circ(str, index):
             this_ptr -= 1
             if n[this_ptr] == "(" and depth_list[this_ptr] == this_depth + 1:
                 return this_ptr
-
+                
+def is_matched_circ(str):
+    acc = 0
+    for x in str:
+        if x == "(":
+            acc += 1
+        elif x == ")":
+            acc -= 1
+        elif acc < 0:
+            return 0
+        else:
+            pass
+    if acc > 0:
+        return 0
+    else:
+        return 1
 stack = []
+falsy = [0, ""]
 code = input()
 insptr = 0
 while insptr != len(code):
@@ -80,6 +96,30 @@ while insptr != len(code):
         n = stack.pop()
         if isinstance(n, int):
             print(n)
+        else:
+            break
+    elif cmd == "(":
+        n = stack.pop()
+        if n in falsy:
+            insptr = match_circ(insptr) + 1
+        else:
+            break
+    elif cmd == ")":
+        break
+    elif cmd.isdigit():
+        stack.append(int(cmd))
+    elif cmd == "+":
+        a = stack.pop()
+        b = stack.pop()
+        if isinstance(a, int) and isinstance(b, int):
+            stack.append(a + b)
+        else:
+            break
+    elif cmd == "-":
+        a = stack.pop()
+        b = stack.pop()
+        if isinstance(a, int) and isinstance(b, int):
+            stack.append(b - a)
         else:
             break
     insptr += 1
