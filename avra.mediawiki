@@ -29,7 +29,7 @@
 |-
 | ! || Pop top of stack, if it's an integer, print its corresponding ASCII character, else end program.
 |-
-| [ || Pop top of stack, if it's 0 then jump to matching ].
+| &#91; || Pop top of stack, if it's 0 then jump to matching ].
 |-
 | ] || Pop top of stack, if it isn't 0 then jump to matching [.
 |-
