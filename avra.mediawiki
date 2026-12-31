@@ -7,7 +7,7 @@
 |-
 | I || Interleave (pop as n, if n is a string then push n[::2] then n[1::2] (0-indexed), else end program)
 |-
-| = || Pop integer/string values a and b, if a=b push 1, else push 0
+| = || Pop integer/string values a and b, if a=b push 1, else push 0.
 |-
 | b || Pop top of stack, if it's an integer, output it, else end program.
 |-
@@ -29,9 +29,9 @@
 |-
 | ! || Pop top of stack, if it's an integer, print its corresponding ASCII character, else end program.
 |-
-| &#91; || Pop top of stack, if it's 0 then jump to matching ].
+| &#91; || Pop top of stack, if it's falsy then jump to matching ].
 |-
-| ] || Pop top of stack, if it isn't 0 then jump to matching &#91;.
+| ] || Pop top of stack, if it isn't falsy then jump to matching &#91;.
 |-
 | 0-9 || Push the corresponding integer into the stack.
 |-
@@ -55,10 +55,11 @@
 |-
 | & || Pop values a and b, if both of them are integers, push their bitwise AND, else end program.
 |-
-| ( || Pop top of stack, if it's not 0 then jump past the matching ), else do nothing.
+| ( || Pop top of stack, if it's not falsy then jump past the matching ), else do nothing.
 |-
 | ) || End program, needs to be matched with (.
 |}
+Falsy: Empty string, 0
 ==Programs==
 ===[[Hello, World!]]===
 <pre>
