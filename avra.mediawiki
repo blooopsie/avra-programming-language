@@ -1,0 +1,91 @@
+'''Avra''' is an esolang by [[User:Cordership]].
+==Syntax==
+{|class=wikitable
+! Command !! Definition
+|-
+| i || Push input string into the stack
+|-
+| I || Interleave (pop as n, if n is a string then push n[::2] then n[1::2] (0-indexed), else end program)
+|-
+| = || Pop integer/string values a and b, if a=b push 1, else push 0
+|-
+| b || Pop top of stack, if it's an integer, output it, else end program.
+|-
+| d || Duplicate top of stack.
+|-
+| C || Pop values a and b, if both a and b are strings, push the result of a+b, else end program.
+|-
+| , || Pop top of stack, if it's a string, output it, else end program.
+|-
+| a || Input as integer
+|-
+| > || Pop a and b, if a is an integer and b is a string then push a*b, else end program.
+|-
+| ^ || Pop top of stack, if it's a string then push its character codes in order, else end program. (first character code is at the bottom, ..., last character code is at the top)
+|-
+| r || Reverse the entire stack.
+|-
+| "string" || Push a string into the stack.
+|-
+| ! || Pop top of stack, if it's an integer, print its corresponding ASCII character, else end program.
+|-
+| [ || Pop top of stack, if it's 0 then jump to matching ].
+|-
+| ] || Pop top of stack, if it isn't 0 then jump to matching [.
+|-
+| 0-9 || Push the corresponding integer into the stack.
+|-
+| + || Pop values a and b, if both of them are integers, push the result of a+b, else end program.
+|-
+| - || Pop values a and b, if both of them are integers, push the result of b-a, else end program.
+|-
+| * || Pop values a and b, if both of them are integers, push the result of a*b, else end program.
+|-
+| / || Pop values a and b, if both of them are integers, push the result of b/a, else end program.
+|-
+| % || Pop values a and b, if both of them are integers, push the result of b%a, rounded down, else end program.
+|-
+| v || Join all the integers' ASCII characters into a string, then push that string. For example: [42, 42, "hello", 48] becomes ["hello", "**0"]
+|-
+| B || Pop top of stack, if it's an integer, push its corresponding binary representation as a string into the stack, (without 0b prefix) else end program.
+|-
+| &#124; || Pop values a and b, if both of them are integers, push their bitwise OR, else end program.
+|-
+| x || Pop values a and b, if both of them are integers, push their bitwise XOR, else end program.
+|-
+| & || Pop values a and b, if both of them are integers, push their bitwise AND, else end program.
+|-
+| ( || Pop top of stack, if it's not 0 then jump past the matching ), else do nothing.
+|-
+| ) || End program, needs to be matched with (.
+|}
+==Programs==
+===[[Hello, World!]]===
+<pre>
+"Hello, World!",
+</pre>
+===[[Cat program]]===
+<pre>
+i,
+</pre>
+===Is it double speak?===
+<pre>
+iI=b
+</pre>
+===[[A+B problem]]===
+<pre>
+aa+b
+</pre>
+===Gray code===
+<pre>
+ad2/xB,
+</pre>
+===[[Reverse cat]]===
+<pre>
+i^d[!d]
+</pre>
+===DDoouubbllee  ssppeeaakk!!===
+<pre>
+idC,
+</pre>
+[[Category:Languages]][[Category:2026]][[Category:Stack-based]][[Category:Turing complete]]
