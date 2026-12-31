@@ -78,3 +78,4 @@ while insptr != len(code):
         n = stack.pop()
         if isinstance(n, str):
             print(n)
+    insptr += 1
