@@ -77,49 +77,52 @@ stack = []
 falsy = [0, ""]
 code = input()
 insptr = 0
-while insptr != len(code):
-    cmd = code[insptr]
-    if cmd == "i":
-        stack.append(input("String: "))
-    elif cmd == "I":
-        n = stack.pop()
-        if isinstance(n, str):
-            stack.append(n[::2])
-            stack.append(n[1::2])
-        else:
+if is_matched_circ(code):
+    while insptr != len(code):
+        cmd = code[insptr]
+        if cmd == "i":
+            stack.append(input("String: "))
+        elif cmd == "I":
+            n = stack.pop()
+            if isinstance(n, str):
+                stack.append(n[::2])
+                stack.append(n[1::2])
+            else:
+                break
+        elif cmd == "=":
+            a = stack.pop()
+            b = stack.pop()
+            stack.append(int(a == b))
+        elif cmd == "b":
+            n = stack.pop()
+            if isinstance(n, int):
+                print(n)
+            else:
+                break
+        elif cmd == "(":
+            n = stack.pop()
+            if n in falsy:
+                insptr = match_circ(insptr) + 1
+            else:
+                break
+        elif cmd == ")":
             break
-    elif cmd == "=":
-        a = stack.pop()
-        b = stack.pop()
-        stack.append(int(a == b))
-    elif cmd == "b":
-        n = stack.pop()
-        if isinstance(n, int):
-            print(n)
-        else:
-            break
-    elif cmd == "(":
-        n = stack.pop()
-        if n in falsy:
-            insptr = match_circ(insptr) + 1
-        else:
-            break
-    elif cmd == ")":
-        break
-    elif cmd.isdigit():
-        stack.append(int(cmd))
-    elif cmd == "+":
-        a = stack.pop()
-        b = stack.pop()
-        if isinstance(a, int) and isinstance(b, int):
-            stack.append(a + b)
-        else:
-            break
-    elif cmd == "-":
-        a = stack.pop()
-        b = stack.pop()
-        if isinstance(a, int) and isinstance(b, int):
-            stack.append(b - a)
-        else:
+        elif cmd.isdigit():
+            stack.append(int(cmd))
+        elif cmd == "+":
+            a = stack.pop()
+            b = stack.pop()
+            if isinstance(a, int) and isinstance(b, int):
+                stack.append(a + b)
+            else:
+                break
+        elif cmd == "-":
+            a = stack.pop()
+            b = stack.pop()
+            if isinstance(a, int) and isinstance(b, int):
+                stack.append(b - a)
+            else:
             break
     insptr += 1
+else:
+    print("Invalid!")
