@@ -70,12 +70,16 @@ while insptr != len(code):
         if isinstance(n, str):
             stack.append(n[::2])
             stack.append(n[1::2])
+        else:
+            break
     elif cmd == "=":
         a = stack.pop()
         b = stack.pop()
         stack.append(int(a == b))
     elif cmd == "b":
         n = stack.pop()
-        if isinstance(n, str):
+        if isinstance(n, int):
             print(n)
+        else:
+            break
     insptr += 1
