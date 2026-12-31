@@ -122,7 +122,7 @@ if is_matched_circ(code):
             if isinstance(a, int) and isinstance(b, int):
                 stack.append(b - a)
             else:
-            break
+                break
     insptr += 1
 else:
     print("Invalid!")
