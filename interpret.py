@@ -82,6 +82,8 @@ if is_matched_circ(code):
         cmd = code[insptr]
         if cmd == "i":
             stack.append(input("String: "))
+        elif cmd == "a":
+            stack.append(int(input("Integer: ")))
         elif cmd == "I":
             n = stack.pop()
             if isinstance(n, str):
@@ -121,8 +123,8 @@ if is_matched_circ(code):
             b = stack.pop()
             if isinstance(a, int) and isinstance(b, int):
                 stack.append(b - a)
-            else:
-                break
+        else:
+            break
     insptr += 1
 else:
     print("Invalid!")
