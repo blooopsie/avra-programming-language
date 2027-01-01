@@ -82,15 +82,11 @@ if is_matched_circ(code):
         cmd = code[insptr]
         if cmd == "i":
             stack.append(input("String: "))
-        elif cmd == "a":
-            stack.append(int(input("Integer: ")))
         elif cmd == "I":
             n = stack.pop()
             if isinstance(n, str):
                 stack.append(n[::2])
                 stack.append(n[1::2])
-            else:
-                break
         elif cmd == "=":
             a = stack.pop()
             b = stack.pop()
@@ -98,15 +94,20 @@ if is_matched_circ(code):
         elif cmd == "b":
             n = stack.pop()
             if isinstance(n, int):
-                print(n)
+                print(n, end = " ")
             else:
                 break
+        elif cmd == "d":
+            n = stack.pop()
+            stack.extend([n] * 2)
+        elif cmd == "a":
+            stack.append(int(input("Integer: ")))
         elif cmd == "(":
             n = stack.pop()
-            if n in falsy:
+            if n not in falsy:
                 insptr = match_circ(code, insptr)
             else:
-                break
+                pass
         elif cmd == ")":
             break
         elif cmd.isdigit():
@@ -136,7 +137,7 @@ if is_matched_circ(code):
             a = stack.pop()
             b = stack.pop()
             if isinstance(a, int) and isinstance(b, int):
-                stack.append(b / a)
+                stack.append(b // a)
             else:
                 break
         elif cmd == "%":
@@ -146,6 +147,14 @@ if is_matched_circ(code):
                 stack.append(b % a)
             else:
                 break
+        elif cmd == "P":
+            while True:
+                n = input("Character: ")
+                if len(n) == 1:
+                    break
+            stack.append(ord(n))
+        elif cmd == "E":
+            stack.pop()
         else:
             break
         insptr += 1
