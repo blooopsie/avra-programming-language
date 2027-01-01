@@ -60,6 +60,8 @@
 | ) || End program, needs to be matched with (.
 |-
 | P || Get input character and push its character code.
+|-
+| E || Pop top of stack and discard.
 |}
 Falsy: Empty string, 0
 
