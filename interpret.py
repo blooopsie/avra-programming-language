@@ -104,7 +104,7 @@ if is_matched_circ(code):
         elif cmd == "(":
             n = stack.pop()
             if n in falsy:
-                insptr = match_circ(insptr)
+                insptr = match_circ(code, insptr)
             else:
                 break
         elif cmd == ")":
