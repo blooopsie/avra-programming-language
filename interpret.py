@@ -148,6 +148,6 @@ if is_matched_circ(code):
                 break
         else:
             break
-    insptr += 1
+        insptr += 1
 else:
     print("Invalid!")
