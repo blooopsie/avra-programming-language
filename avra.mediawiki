@@ -58,8 +58,11 @@
 | ( || Pop top of stack, if it's not falsy then jump past the matching ), else do nothing.
 |-
 | ) || End program, needs to be matched with (.
+|-
+| P || Get input character and push its character code.
 |}
 Falsy: Empty string, 0
+
 ==Programs==
 ===[[Hello, World!]]===
 <pre>
