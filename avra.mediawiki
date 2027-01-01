@@ -59,7 +59,7 @@
 |-
 | ) || End program, needs to be matched with (.
 |-
-| P || Get input character and push its character code.
+| P || Get input character and push its character code. If it isn't a character, end program.
 |-
 | E || Pop top of stack and discard.
 |}
