@@ -104,7 +104,7 @@ if is_matched_circ(code):
         elif cmd == "(":
             n = stack.pop()
             if n in falsy:
-                insptr = match_circ(insptr) + 1
+                insptr = match_circ(insptr)
             else:
                 break
         elif cmd == ")":
@@ -123,6 +123,29 @@ if is_matched_circ(code):
             b = stack.pop()
             if isinstance(a, int) and isinstance(b, int):
                 stack.append(b - a)
+            else:
+                break
+        elif cmd == "*":
+            a = stack.pop()
+            b = stack.pop()
+            if isinstance(a, int) and isinstance(b, int):
+                stack.append(a * b)
+            else:
+                break
+        elif cmd == "/":
+            a = stack.pop()
+            b = stack.pop()
+            if isinstance(a, int) and isinstance(b, int):
+                stack.append(b / a)
+            else:
+                break
+        elif cmd == "%":
+            a = stack.pop()
+            b = stack.pop()
+            if isinstance(a, int) and isinstance(b, int):
+                stack.append(b % a)
+            else:
+                break
         else:
             break
     insptr += 1
