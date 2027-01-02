@@ -175,11 +175,11 @@ if is_matched_circ(code):
                 else:
                     break
             elif cmd == "P":
-                while True:
-                    n = input("Character: ")
-                    if len(n) == 1:
-                        break
-                stack.append(ord(n))
+                n = input("Character: ")
+                if len(n) == 1:
+                    stack.append(ord(n))
+                else:
+                    break
             elif cmd == "E":
                 stack.pop()
             else:
